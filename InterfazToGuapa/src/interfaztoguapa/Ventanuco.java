@@ -4,17 +4,29 @@
  */
 package interfaztoguapa;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.Dimension;
+import java.awt.Image;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+import javax.imageio.ImageIO;
+import javax.swing.ImageIcon;
+import javax.swing.JLabel;
+import javax.swing.SwingConstants;
 
 /**
  *
  * @author Alumno Mañana
  */
 public class Ventanuco extends javax.swing.JFrame {
-    
+
     private int xMouse;
     private int yMouse;
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Ventanuco.class.getName());
 
     /**
@@ -22,6 +34,48 @@ public class Ventanuco extends javax.swing.JFrame {
      */
     public Ventanuco() {
         initComponents();
+
+        cargarLogo();
+
+        InputUsuario.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
+            @Override
+            public void insertUpdate(javax.swing.event.DocumentEvent e) {
+                comprobarCampos();
+            }
+
+            @Override
+            public void removeUpdate(javax.swing.event.DocumentEvent e) {
+                comprobarCampos();
+            }
+
+            @Override
+            public void changedUpdate(javax.swing.event.DocumentEvent e) {
+                comprobarCampos();
+            }
+        });
+
+        InputPassword.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
+            @Override
+            public void insertUpdate(javax.swing.event.DocumentEvent e) {
+                comprobarCampos();
+            }
+
+            @Override
+            public void removeUpdate(javax.swing.event.DocumentEvent e) {
+                comprobarCampos();
+            }
+
+            @Override
+            public void changedUpdate(javax.swing.event.DocumentEvent e) {
+                comprobarCampos();
+            }
+        });
+
+        comprobarCampos();
+
+        java.awt.EventQueue.invokeLater(() -> {
+            requestFocusInWindow();
+        });
     }
 
     /**
@@ -34,25 +88,30 @@ public class Ventanuco extends javax.swing.JFrame {
     private void initComponents() {
         java.awt.GridBagConstraints gridBagConstraints;
 
-        jLabel2 = new javax.swing.JLabel();
         BarraSuperior = new javax.swing.JPanel();
         BotonCerrar = new javax.swing.JPanel();
         X = new javax.swing.JLabel();
         Pantalla = new javax.swing.JPanel();
         ParteIzquierda = new javax.swing.JPanel();
-        jPanel1 = new javax.swing.JPanel();
+        Logo = new javax.swing.JPanel();
         IniciarSesion = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
+        Usuario = new javax.swing.JLabel();
+        ContenedorInputUsuario = new javax.swing.JPanel();
+        InputUsuario = new javax.swing.JTextField();
+        Password = new javax.swing.JLabel();
+        ContenedorInputPassword = new javax.swing.JPanel();
+        InputPassword = new javax.swing.JPasswordField();
+        BotonInicioSesion = new javax.swing.JPanel();
+        BotonIniciarSesion = new javax.swing.JLabel();
         ParteDerecha = new interfaztoguapa.PanelConFondo();
         GamersParadise = new javax.swing.JLabel();
-
-        jLabel2.setText("jLabel2");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(0, 0, 0));
         setUndecorated(true);
         setPreferredSize(new java.awt.Dimension(800, 500));
         setResizable(false);
+        getContentPane().setLayout(new java.awt.BorderLayout());
 
         BarraSuperior.setBackground(new java.awt.Color(0, 0, 0));
         BarraSuperior.setPreferredSize(new java.awt.Dimension(800, 50));
@@ -66,7 +125,7 @@ public class Ventanuco extends javax.swing.JFrame {
                 BarraSuperiorMousePressed(evt);
             }
         });
-        BarraSuperior.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 0, 0));
+        BarraSuperior.setLayout(new java.awt.FlowLayout(0, 0, 0));
 
         BotonCerrar.setBackground(new java.awt.Color(0, 0, 0));
         BotonCerrar.setPreferredSize(new java.awt.Dimension(40, 40));
@@ -101,10 +160,12 @@ public class Ventanuco extends javax.swing.JFrame {
         Pantalla.setLayout(PantallaLayout1);
 
         ParteIzquierda.setBackground(new java.awt.Color(0, 0, 0));
-        ParteIzquierda.setLayout(new java.awt.GridLayout(6, 0));
+        ParteIzquierda.setLayout(new java.awt.GridLayout(7, 0));
 
-        jPanel1.setBackground(new java.awt.Color(102, 102, 102));
-        ParteIzquierda.add(jPanel1);
+        Logo.setBackground(new java.awt.Color(0, 0, 0));
+        Logo.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 20, 1, 1));
+        Logo.setLayout(new java.awt.BorderLayout());
+        ParteIzquierda.add(Logo);
 
         IniciarSesion.setFont(FuenteRoboto.cargarRobotoBold(24f)
         );
@@ -113,14 +174,94 @@ public class Ventanuco extends javax.swing.JFrame {
         IniciarSesion.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 20, 1, 1));
         ParteIzquierda.add(IniciarSesion);
 
-        jTextField1.setFont(FuenteRoboto.cargarRobotoBold(12f)
+        Usuario.setFont(FuenteRoboto.cargarRobotoBold(12f));
+        Usuario.setForeground(new java.awt.Color(255, 51, 102));
+        Usuario.setText("USUARIO");
+        Usuario.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 20, 1, 1));
+        Usuario.setMaximumSize(new java.awt.Dimension(115, 20));
+        Usuario.setMinimumSize(new java.awt.Dimension(115, 20));
+        Usuario.setPreferredSize(new java.awt.Dimension(115, 20));
+        ParteIzquierda.add(Usuario);
+
+        ContenedorInputUsuario.setBackground(new java.awt.Color(0, 0, 0));
+        ContenedorInputUsuario.setLayout(new java.awt.GridBagLayout());
+
+        InputUsuario.setBackground(new java.awt.Color(255, 197, 212));
+        InputUsuario.setFont(FuenteRoboto.cargarRobotoBold(12f)
         );
-        jTextField1.setForeground(new java.awt.Color(204, 204, 204));
-        jTextField1.setText("Ingrese su nombre de usuario");
-        jTextField1.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 10, 10, 10));
-        jTextField1.setMinimumSize(new java.awt.Dimension(64, 20));
-        jTextField1.setPreferredSize(new java.awt.Dimension(179, 20));
-        ParteIzquierda.add(jTextField1);
+        InputUsuario.setForeground(new java.awt.Color(204, 204, 204));
+        InputUsuario.setText("Ingrese su nombre de usuario");
+        InputUsuario.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        InputUsuario.setMinimumSize(new java.awt.Dimension(64, 20));
+        InputUsuario.setPreferredSize(new java.awt.Dimension(470, 50));
+        InputUsuario.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                InputUsuarioMouseClicked(evt);
+            }
+        });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        ContenedorInputUsuario.add(InputUsuario, gridBagConstraints);
+
+        ParteIzquierda.add(ContenedorInputUsuario);
+
+        Password.setFont(FuenteRoboto.cargarRobotoBold(12f));
+        Password.setForeground(new java.awt.Color(255, 51, 102));
+        Password.setText("CONTRASEÑA");
+        Password.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 20, 1, 1));
+        Password.setMaximumSize(new java.awt.Dimension(115, 20));
+        Password.setMinimumSize(new java.awt.Dimension(115, 20));
+        Password.setPreferredSize(new java.awt.Dimension(115, 20));
+        ParteIzquierda.add(Password);
+
+        ContenedorInputPassword.setBackground(new java.awt.Color(0, 0, 0));
+        ContenedorInputPassword.setLayout(new java.awt.GridBagLayout());
+
+        InputPassword.setBackground(new java.awt.Color(255, 197, 212));
+        InputPassword.setForeground(new java.awt.Color(204, 204, 204));
+        InputPassword.setText("jPasswordField1");
+        InputPassword.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 10, 1, 1));
+        InputPassword.setPreferredSize(new java.awt.Dimension(470, 50));
+        InputPassword.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                InputPasswordMouseClicked(evt);
+            }
+        });
+        ContenedorInputPassword.add(InputPassword, new java.awt.GridBagConstraints());
+
+        ParteIzquierda.add(ContenedorInputPassword);
+
+        BotonInicioSesion.setBackground(new java.awt.Color(0, 0, 0));
+        BotonInicioSesion.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 20, 10, 0));
+        BotonInicioSesion.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                BotonInicioSesionMouseClicked(evt);
+            }
+        });
+        BotonInicioSesion.setLayout(new java.awt.BorderLayout());
+
+        BotonIniciarSesion.setBackground(new java.awt.Color(255, 51, 102));
+        BotonIniciarSesion.setFont(FuenteRoboto.cargarRobotoBold(12f));
+        BotonIniciarSesion.setForeground(new java.awt.Color(255, 255, 255));
+        BotonIniciarSesion.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        BotonIniciarSesion.setText("Iniciar sesión");
+        BotonIniciarSesion.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        BotonIniciarSesion.setOpaque(true);
+        BotonIniciarSesion.setPreferredSize(new java.awt.Dimension(120, 20));
+        BotonIniciarSesion.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                BotonIniciarSesionMouseClicked(evt);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                BotonIniciarSesionMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                BotonIniciarSesionMouseExited(evt);
+            }
+        });
+        BotonInicioSesion.add(BotonIniciarSesion, java.awt.BorderLayout.LINE_START);
+
+        ParteIzquierda.add(BotonInicioSesion);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
@@ -149,10 +290,12 @@ public class Ventanuco extends javax.swing.JFrame {
 
     private void BotonCerrarMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_BotonCerrarMouseEntered
         BotonCerrar.setBackground(Color.WHITE);
+        BotonCerrar.setCursor(new Cursor(Cursor.HAND_CURSOR));
     }//GEN-LAST:event_BotonCerrarMouseEntered
 
     private void BotonCerrarMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_BotonCerrarMouseExited
         BotonCerrar.setBackground(Color.BLACK);
+        BotonCerrar.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
     }//GEN-LAST:event_BotonCerrarMouseExited
 
     private void BotonCerrarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_BotonCerrarMouseClicked
@@ -162,15 +305,137 @@ public class Ventanuco extends javax.swing.JFrame {
     private void BarraSuperiorMouseDragged(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_BarraSuperiorMouseDragged
         int xPantalla = evt.getXOnScreen() - xMouse;
         int yPantalla = evt.getYOnScreen() - yMouse;
-        
+
         this.setLocation(xPantalla, yPantalla);
-        
+
     }//GEN-LAST:event_BarraSuperiorMouseDragged
 
     private void BarraSuperiorMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_BarraSuperiorMousePressed
         this.xMouse = evt.getX();
         this.yMouse = evt.getY();
     }//GEN-LAST:event_BarraSuperiorMousePressed
+
+    private void BotonIniciarSesionMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_BotonIniciarSesionMouseEntered
+        if (!BotonIniciarSesion.getBackground().equals(Color.GRAY)) {
+            BotonIniciarSesion.setBackground(Color.WHITE);
+            BotonIniciarSesion.setForeground(new java.awt.Color(255, 51, 102));
+            BotonIniciarSesion.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        }
+    }//GEN-LAST:event_BotonIniciarSesionMouseEntered
+
+    private void BotonIniciarSesionMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_BotonIniciarSesionMouseExited
+        if (!BotonIniciarSesion.getBackground().equals(Color.GRAY)) {
+            BotonIniciarSesion.setBackground(new java.awt.Color(255, 51, 102));
+            BotonIniciarSesion.setForeground(Color.WHITE);
+            BotonIniciarSesion.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
+        }
+    }//GEN-LAST:event_BotonIniciarSesionMouseExited
+
+    private void InputUsuarioMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_InputUsuarioMouseClicked
+        if (InputUsuario.getText().equals("Ingrese su nombre de usuario")) {
+            InputUsuario.setText("");
+            InputUsuario.setForeground(Color.BLACK);
+        }
+    }//GEN-LAST:event_InputUsuarioMouseClicked
+
+    private void InputPasswordMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_InputPasswordMouseClicked
+        if (InputPassword.getText().equals("jPasswordField1")) {
+            InputPassword.setText("");
+            InputPassword.setForeground(Color.BLACK);
+        }
+    }//GEN-LAST:event_InputPasswordMouseClicked
+
+    private void BotonInicioSesionMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_BotonInicioSesionMouseClicked
+
+    }//GEN-LAST:event_BotonInicioSesionMouseClicked
+
+    private void BotonIniciarSesionMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_BotonIniciarSesionMouseClicked
+        if (!BotonIniciarSesion.isEnabled()) {
+            return;
+        }
+
+        String usuario = InputUsuario.getText();
+        String password = new String(InputPassword.getPassword());
+
+        javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "Usuario: " + usuario + "\n"
+                + "Contraseña: " + password,
+                "Datos Introducidos",
+                javax.swing.JOptionPane.INFORMATION_MESSAGE
+        );
+    }//GEN-LAST:event_BotonIniciarSesionMouseClicked
+
+    private void comprobarCampos() {
+        boolean usuarioCompleto = !InputUsuario.getText().isBlank()
+                && !InputUsuario.getText().equals("Ingrese su nombre de usuario");
+        boolean passwordCompleta = InputPassword.getPassword().length > 0
+                && !InputPassword.getText().equals("jPasswordField1");
+
+        boolean camposCompletos = usuarioCompleto && passwordCompleta;
+
+        BotonIniciarSesion.setEnabled(camposCompletos);
+
+        if (camposCompletos) {
+            BotonIniciarSesion.setBackground(new Color(255, 51, 102));
+        } else {
+            BotonIniciarSesion.setBackground(Color.GRAY);
+        }
+    }
+
+    private void cargarLogo() {
+    try {
+        BufferedImage imagenOriginal = ImageIO.read(
+                getClass().getResource("/Imagenes/solo_logo_GP.png")
+        );
+
+        JLabel logo = new JLabel();
+        logo.setHorizontalAlignment(SwingConstants.LEFT);
+        logo.setOpaque(true);
+        logo.setBackground(Color.BLACK);
+
+        Logo.setBackground(Color.BLACK);
+        Logo.setLayout(new BorderLayout());
+        Logo.add(logo, BorderLayout.WEST);
+
+        Runnable escalarImagen = () -> {
+            int alto = Logo.getHeight();
+
+            if (alto <= 0) return;
+
+            int ancho = (int) (
+                    (double) imagenOriginal.getWidth()
+                    / imagenOriginal.getHeight() * alto
+            );
+
+            Image imagenEscalada = imagenOriginal.getScaledInstance(
+                    ancho, alto, Image.SCALE_SMOOTH
+            );
+
+            logo.setIcon(new ImageIcon(imagenEscalada));
+            logo.setPreferredSize(new Dimension(ancho, alto));
+
+            Logo.revalidate();
+        };
+
+        Logo.addComponentListener(new ComponentAdapter() {
+            @Override
+            public void componentResized(ComponentEvent e) {
+                escalarImagen.run();
+            }
+
+            @Override
+            public void componentShown(ComponentEvent e) {
+                escalarImagen.run();
+            }
+        });
+
+        escalarImagen.run();
+
+    } catch (IOException | IllegalArgumentException e) {
+        System.out.println("Error al cargar el logo: " + e.getMessage());
+    }
+}
 
     /**
      * @param args the command line arguments
@@ -200,14 +465,20 @@ public class Ventanuco extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel BarraSuperior;
     private javax.swing.JPanel BotonCerrar;
+    private javax.swing.JLabel BotonIniciarSesion;
+    private javax.swing.JPanel BotonInicioSesion;
+    private javax.swing.JPanel ContenedorInputPassword;
+    private javax.swing.JPanel ContenedorInputUsuario;
     private javax.swing.JLabel GamersParadise;
     private javax.swing.JLabel IniciarSesion;
+    private javax.swing.JPasswordField InputPassword;
+    private javax.swing.JTextField InputUsuario;
+    private javax.swing.JPanel Logo;
     private javax.swing.JPanel Pantalla;
     private javax.swing.JPanel ParteDerecha;
     private javax.swing.JPanel ParteIzquierda;
+    private javax.swing.JLabel Password;
+    private javax.swing.JLabel Usuario;
     private javax.swing.JLabel X;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JTextField jTextField1;
     // End of variables declaration//GEN-END:variables
 }
